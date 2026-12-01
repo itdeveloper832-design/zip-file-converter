@@ -8,6 +8,7 @@
   var results = document.getElementById('results');
   var zipName = document.getElementById('zipName');
   var zipStats = document.getElementById('zipStats');
+  var zipNote = document.getElementById('zipNote');
   var filterInput = document.getElementById('filterInput');
   var downloadSelectedBtn = document.getElementById('downloadSelectedBtn');
   var resetBtn = document.getElementById('resetBtn');
@@ -23,6 +24,7 @@
 
   var currentZip = null;
   var currentZipFileName = '';
+  var currentZipDisplayName = '';
   var entries = []; // { path, dir, size, obj, selected }
   var previewEntry = null;
   var previewUrl = null;
@@ -73,7 +75,15 @@
     setBusy(true);
     JSZip.loadAsync(file).then(function (zip) {
       currentZip = zip;
-      currentZipFileName = file.name.replace(/\.zip$/i, '');
+      currentZipDisplayName = file.name;
+      currentZipFileName = file.name.replace(/\.[^.]+$/, '');
+      if (/\.zip$/i.test(file.name)) {
+        zipNote.textContent = '';
+        zipNote.hidden = true;
+      } else {
+        zipNote.textContent = 'Note: "' + file.name + '" is not a .zip file. Some files are ZIPs in disguise — for example, an Excel .xlsx file is a ZIP containing XML files, so that is what is listed below.';
+        zipNote.hidden = false;
+      }
       entries = Object.keys(zip.files).sort().map(function (path) {
         var obj = zip.files[path];
         return { path: path, dir: obj.dir, size: (obj._data && obj._data.uncompressedSize) || 0, obj: obj, selected: false };
@@ -256,7 +266,7 @@
   function renderAll() {
     var files = entries.filter(function (e) { return !e.dir; });
     var total = files.reduce(function (sum, e) { return sum + e.size; }, 0);
-    zipName.textContent = currentZipFileName + '.zip';
+    zipName.textContent = currentZipDisplayName;
     zipStats.textContent = ' — ' + files.length + ' files · ' + formatSize(total) + ' uncompressed';
     filterInput.value = '';
     selectAll.checked = false;
@@ -299,8 +309,12 @@
     if (files.length === 0) return;
     var out = new JSZip();
     var done = 0;
+    // Folder paths from the archive may lack a trailing slash when the ZIP
+    // has no explicit folder entries — normalise so relative paths never
+    // start with "/".
+    var prefix = node.path ? (node.path.slice(-1) === '/' ? node.path : node.path + '/') : '';
     files.forEach(function (e) {
-      var rel = node.path ? e.path.slice(node.path.length) : e.path;
+      var rel = prefix ? e.path.slice(prefix.length) : e.path;
       e.obj.async('uint8array').then(function (data) {
         out.file(rel, data);
         done++;
@@ -351,6 +365,8 @@
   resetBtn.addEventListener('click', function () {
     currentZip = null;
     entries = [];
+    zipNote.textContent = '';
+    zipNote.hidden = true;
     results.hidden = true;
     dropzone.style.display = '';
     fileTree.innerHTML = '';
