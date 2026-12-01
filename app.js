@@ -77,17 +77,27 @@
       currentZip = zip;
       currentZipDisplayName = file.name;
       currentZipFileName = file.name.replace(/\.[^.]+$/, '');
-      if (/\.zip$/i.test(file.name)) {
+      entries = Object.keys(zip.files).sort().map(function (path) {
+        var obj = zip.files[path];
+        return { path: path, dir: obj.dir, size: (obj._data && obj._data.uncompressedSize) || 0, obj: obj, selected: false };
+      });
+      // An Office file (.xlsx/.docx/.pptx) is itself a ZIP of XML files, so
+      // opening one lists XML — not the CSVs the user expected. Say so
+      // plainly instead of silently listing the internals.
+      var officeKind = '';
+      if (zip.files['xl/workbook.xml']) officeKind = 'Excel workbook (.xlsx)';
+      else if (zip.files['word/document.xml']) officeKind = 'Word document (.docx)';
+      else if (zip.files['ppt/presentation.xml']) officeKind = 'PowerPoint file (.pptx)';
+      if (officeKind) {
+        zipNote.textContent = 'This file is an ' + officeKind + ', not a ZIP of CSVs. An Office file is itself a ZIP containing XML files, so those XML files are what is listed below — there are no CSV files inside it to extract.';
+        zipNote.hidden = false;
+      } else if (/\.zip$/i.test(file.name)) {
         zipNote.textContent = '';
         zipNote.hidden = true;
       } else {
         zipNote.textContent = 'Note: "' + file.name + '" is not a .zip file. Some files are ZIPs in disguise — for example, an Excel .xlsx file is a ZIP containing XML files, so that is what is listed below.';
         zipNote.hidden = false;
       }
-      entries = Object.keys(zip.files).sort().map(function (path) {
-        var obj = zip.files[path];
-        return { path: path, dir: obj.dir, size: (obj._data && obj._data.uncompressedSize) || 0, obj: obj, selected: false };
-      });
       setBusy(false);
       renderAll();
       results.hidden = false;
@@ -320,7 +330,9 @@
         done++;
         if (done === files.length) {
           out.generateAsync({ type: 'blob' }).then(function (blob) {
-            saveBlob(blob, (node.name || 'folder') + '.zip');
+            // Keep the uploaded file's name in the download, so a folder
+            // download is recognisable (e.g. "data-xl.zip", not just "xl.zip").
+            saveBlob(blob, currentZipFileName + '-' + (node.name || 'folder') + '.zip');
           });
         }
       }).catch(function () {
