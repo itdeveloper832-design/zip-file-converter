@@ -1,0 +1,443 @@
+(function () {
+  'use strict';
+
+  var dropzone = document.getElementById('dropzone');
+  var fileInput = document.getElementById('fileInput');
+  var browseBtn = document.getElementById('browseBtn');
+  var errorBox = document.getElementById('errorBox');
+  var results = document.getElementById('results');
+  var zipName = document.getElementById('zipName');
+  var zipStats = document.getElementById('zipStats');
+  var filterInput = document.getElementById('filterInput');
+  var downloadSelectedBtn = document.getElementById('downloadSelectedBtn');
+  var resetBtn = document.getElementById('resetBtn');
+  var selectAll = document.getElementById('selectAll');
+  var selectionInfo = document.getElementById('selectionInfo');
+  var fileTree = document.getElementById('fileTree');
+  var noMatchNote = document.getElementById('noMatchNote');
+  var previewModal = document.getElementById('previewModal');
+  var previewName = document.getElementById('previewName');
+  var previewBody = document.getElementById('previewBody');
+  var previewClose = document.getElementById('previewClose');
+  var previewDownload = document.getElementById('previewDownload');
+
+  var currentZip = null;
+  var currentZipFileName = '';
+  var entries = []; // { path, dir, size, obj, selected }
+  var previewEntry = null;
+  var previewUrl = null;
+
+  var IMAGE_EXT = ['png', 'jpg', 'jpeg', 'gif', 'webp', 'svg', 'bmp', 'ico'];
+  var TEXT_EXT = ['txt', 'md', 'json', 'js', 'ts', 'css', 'html', 'htm', 'xml', 'csv', 'log', 'yml', 'yaml', 'ini', 'cfg'];
+
+  function extOf(path) {
+    var i = path.lastIndexOf('.');
+    return i === -1 ? '' : path.slice(i + 1).toLowerCase();
+  }
+
+  function baseName(path) {
+    var p = path.replace(/\/$/, '');
+    var i = p.lastIndexOf('/');
+    return i === -1 ? p : p.slice(i + 1);
+  }
+
+  function formatSize(bytes) {
+    if (bytes === 0) return '0 B';
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+    if (bytes < 1024 * 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+    return (bytes / (1024 * 1024 * 1024)).toFixed(2) + ' GB';
+  }
+
+  function showError(msg) {
+    errorBox.textContent = msg;
+    errorBox.hidden = false;
+  }
+
+  function clearError() {
+    errorBox.textContent = '';
+    errorBox.hidden = true;
+  }
+
+  function setBusy(busy) {
+    dropzone.querySelector('.drop-title').textContent = busy ? 'Reading your ZIP…' : 'Drop a ZIP file here';
+    dropzone.style.pointerEvents = busy ? 'none' : '';
+  }
+
+  function loadZip(file) {
+    clearError();
+    if (typeof JSZip === 'undefined') {
+      showError('The ZIP library failed to load. Check your connection and refresh the page.');
+      return;
+    }
+    setBusy(true);
+    JSZip.loadAsync(file).then(function (zip) {
+      currentZip = zip;
+      currentZipFileName = file.name.replace(/\.zip$/i, '');
+      entries = Object.keys(zip.files).sort().map(function (path) {
+        var obj = zip.files[path];
+        return { path: path, dir: obj.dir, size: (obj._data && obj._data.uncompressedSize) || 0, obj: obj, selected: false };
+      });
+      setBusy(false);
+      renderAll();
+      results.hidden = false;
+      dropzone.style.display = 'none';
+      results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }).catch(function () {
+      setBusy(false);
+      showError('That file could not be opened as a ZIP. Make sure it is a valid .zip file (RAR, 7z and password-protected ZIPs are not supported).');
+    });
+  }
+
+  // Build a nested tree: { name, path, dir, children: Map, entry }
+  function buildTree(list) {
+    var root = { name: '', path: '', dir: true, children: new Map() };
+    list.forEach(function (e) {
+      var parts = e.path.split('/').filter(function (p) { return p !== ''; });
+      var node = root;
+      parts.forEach(function (part, idx) {
+        var isLast = idx === parts.length - 1;
+        var childPath = parts.slice(0, idx + 1).join('/') + (isLast && e.dir ? '/' : '');
+        if (!node.children.has(part)) {
+          node.children.set(part, {
+            name: part,
+            path: childPath,
+            dir: isLast ? e.dir : true,
+            entry: isLast ? e : null,
+            children: new Map()
+          });
+        }
+        node = node.children.get(part);
+      });
+    });
+    return root;
+  }
+
+  function countFiles(node) {
+    var n = 0;
+    node.children.forEach(function (child) {
+      n += child.dir ? countFiles(child) : 1;
+    });
+    return n;
+  }
+
+  function folderSize(node) {
+    var total = 0;
+    node.children.forEach(function (child) {
+      if (child.dir) total += folderSize(child);
+      else if (child.entry) total += child.entry.size;
+    });
+    return total;
+  }
+
+  function collectFiles(node, out) {
+    node.children.forEach(function (child) {
+      if (child.dir) collectFiles(child, out);
+      else if (child.entry) out.push(child.entry);
+    });
+    return out;
+  }
+
+  function iconFor(node) {
+    if (node.dir) return '📁';
+    var ext = extOf(node.name);
+    if (IMAGE_EXT.indexOf(ext) !== -1) return '🖼️';
+    if (TEXT_EXT.indexOf(ext) !== -1) return '📄';
+    if (['mp3', 'wav', 'ogg', 'flac'].indexOf(ext) !== -1) return '🎵';
+    if (['mp4', 'webm', 'mov', 'avi'].indexOf(ext) !== -1) return '🎬';
+    if (ext === 'pdf') return '📕';
+    return '📄';
+  }
+
+  function filterMatches(path, q) {
+    return q === '' || path.toLowerCase().indexOf(q) !== -1;
+  }
+
+  function nodeMatches(node, q) {
+    if (q === '') return true;
+    if (filterMatches(node.path, q)) return true;
+    var hit = false;
+    node.children.forEach(function (child) { if (nodeMatches(child, q)) hit = true; });
+    return hit;
+  }
+
+  function renderTree() {
+    var q = filterInput.value.trim().toLowerCase();
+    fileTree.innerHTML = '';
+    var root = buildTree(entries);
+    var anyVisible = false;
+
+    function renderNode(node, container) {
+      var li = document.createElement('li');
+      var row = document.createElement('div');
+      row.className = 'row' + (node.dir ? ' folder' : '');
+
+      if (node.dir) {
+        var caret = document.createElement('button');
+        caret.type = 'button';
+        caret.className = 'caret';
+        caret.textContent = '▾';
+        caret.setAttribute('aria-label', 'Toggle folder');
+        var sub = document.createElement('ul');
+        var open = true;
+        caret.addEventListener('click', function () {
+          open = !open;
+          sub.style.display = open ? '' : 'none';
+          caret.textContent = open ? '▾' : '▸';
+        });
+        row.appendChild(caret);
+        var icon = document.createElement('span');
+        icon.className = 'icon';
+        icon.textContent = '📁';
+        row.appendChild(icon);
+        var name = document.createElement('span');
+        name.className = 'name';
+        name.textContent = node.name + '  (' + countFiles(node) + ' files · ' + formatSize(folderSize(node)) + ')';
+        name.addEventListener('click', function () { caret.click(); });
+        row.appendChild(name);
+        var dlFolder = document.createElement('button');
+        dlFolder.type = 'button';
+        dlFolder.className = 'small';
+        dlFolder.textContent = 'Download folder';
+        dlFolder.addEventListener('click', function () { downloadFolder(node); });
+        row.appendChild(dlFolder);
+        li.appendChild(row);
+        node.children.forEach(function (child) {
+          if (nodeMatches(child, q)) renderNode(child, sub);
+        });
+        li.appendChild(sub);
+      } else {
+        var e = node.entry;
+        var cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.checked = e.selected;
+        cb.setAttribute('aria-label', 'Select ' + node.name);
+        cb.addEventListener('change', function () {
+          e.selected = cb.checked;
+          updateSelection();
+        });
+        row.appendChild(cb);
+        var ficon = document.createElement('span');
+        ficon.className = 'icon';
+        ficon.textContent = iconFor(node);
+        row.appendChild(ficon);
+        var link = document.createElement('button');
+        link.type = 'button';
+        link.className = 'file-link name';
+        link.textContent = node.name;
+        link.addEventListener('click', function () { openPreview(e); });
+        row.appendChild(link);
+        var size = document.createElement('span');
+        size.className = 'size';
+        size.textContent = formatSize(e.size);
+        row.appendChild(size);
+        var dl = document.createElement('button');
+        dl.type = 'button';
+        dl.className = 'small';
+        dl.textContent = 'Download';
+        dl.addEventListener('click', function () { downloadEntry(e); });
+        row.appendChild(dl);
+        li.appendChild(row);
+        anyVisible = true;
+      }
+      container.appendChild(li);
+    }
+
+    var sorted = Array.from(root.children.values()).sort(function (a, b) {
+      if (a.dir !== b.dir) return a.dir ? -1 : 1;
+      return a.name.localeCompare(b.name);
+    });
+    sorted.forEach(function (child) {
+      if (nodeMatches(child, q)) renderNode(child, fileTree);
+    });
+    noMatchNote.hidden = anyVisible;
+  }
+
+  function renderAll() {
+    var files = entries.filter(function (e) { return !e.dir; });
+    var total = files.reduce(function (sum, e) { return sum + e.size; }, 0);
+    zipName.textContent = currentZipFileName + '.zip';
+    zipStats.textContent = ' — ' + files.length + ' files · ' + formatSize(total) + ' uncompressed';
+    filterInput.value = '';
+    selectAll.checked = false;
+    updateSelection();
+    renderTree();
+  }
+
+  function updateSelection() {
+    var selected = entries.filter(function (e) { return !e.dir && e.selected; });
+    var size = selected.reduce(function (sum, e) { return sum + e.size; }, 0);
+    selectionInfo.textContent = selected.length > 0
+      ? selected.length + ' selected · ' + formatSize(size)
+      : '';
+    downloadSelectedBtn.disabled = selected.length === 0;
+    var files = entries.filter(function (e) { return !e.dir; });
+    selectAll.checked = files.length > 0 && selected.length === files.length;
+  }
+
+  function saveBlob(blob, name) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+  }
+
+  function downloadEntry(e) {
+    e.obj.async('blob').then(function (blob) {
+      saveBlob(blob, baseName(e.path));
+    }).catch(function () {
+      showError('“' + baseName(e.path) + '” could not be read — it may be encrypted. Password-protected ZIPs are not supported.');
+    });
+  }
+
+  function downloadFolder(node) {
+    var files = collectFiles(node, []);
+    if (files.length === 0) return;
+    var out = new JSZip();
+    var done = 0;
+    files.forEach(function (e) {
+      var rel = node.path ? e.path.slice(node.path.length) : e.path;
+      e.obj.async('uint8array').then(function (data) {
+        out.file(rel, data);
+        done++;
+        if (done === files.length) {
+          out.generateAsync({ type: 'blob' }).then(function (blob) {
+            saveBlob(blob, (node.name || 'folder') + '.zip');
+          });
+        }
+      }).catch(function () {
+        showError('One or more files in this folder could not be read — they may be encrypted.');
+      });
+    });
+  }
+
+  downloadSelectedBtn.addEventListener('click', function () {
+    var selected = entries.filter(function (e) { return !e.dir && e.selected; });
+    if (selected.length === 0) return;
+    var out = new JSZip();
+    var done = 0;
+    selected.forEach(function (e) {
+      e.obj.async('uint8array').then(function (data) {
+        out.file(e.path, data);
+        done++;
+        if (done === selected.length) {
+          out.generateAsync({ type: 'blob' }).then(function (blob) {
+            saveBlob(blob, currentZipFileName + '-extracted.zip');
+          });
+        }
+      }).catch(function () {
+        showError('One or more selected files could not be read — they may be encrypted.');
+      });
+    });
+  });
+
+  selectAll.addEventListener('change', function () {
+    var q = filterInput.value.trim().toLowerCase();
+    entries.forEach(function (e) {
+      if (!e.dir && filterMatches(e.path, q)) e.selected = selectAll.checked;
+    });
+    updateSelection();
+    renderTree();
+  });
+
+  filterInput.addEventListener('input', function () {
+    renderTree();
+  });
+
+  resetBtn.addEventListener('click', function () {
+    currentZip = null;
+    entries = [];
+    results.hidden = true;
+    dropzone.style.display = '';
+    fileTree.innerHTML = '';
+    clearError();
+  });
+
+  // Preview
+  function openPreview(e) {
+    var ext = extOf(e.path);
+    previewEntry = e;
+    previewName.textContent = e.path;
+    previewBody.innerHTML = '<p class="muted">Loading preview…</p>';
+    previewModal.hidden = false;
+    if (IMAGE_EXT.indexOf(ext) !== -1) {
+      e.obj.async('blob').then(function (blob) {
+        if (previewUrl) URL.revokeObjectURL(previewUrl);
+        previewUrl = URL.createObjectURL(blob);
+        previewBody.innerHTML = '';
+        var img = document.createElement('img');
+        img.src = previewUrl;
+        img.alt = baseName(e.path);
+        previewBody.appendChild(img);
+      }).catch(function () {
+        previewBody.innerHTML = '<p>This file could not be previewed — it may be encrypted.</p>';
+      });
+    } else if (TEXT_EXT.indexOf(ext) !== -1) {
+      e.obj.async('string').then(function (text) {
+        var shown = text.length > 200000 ? text.slice(0, 200000) + '\n\n… (preview truncated — download the file to see the rest)' : text;
+        previewBody.innerHTML = '';
+        var pre = document.createElement('pre');
+        pre.textContent = shown;
+        previewBody.appendChild(pre);
+      }).catch(function () {
+        previewBody.innerHTML = '<p>This file could not be previewed — it may be encrypted.</p>';
+      });
+    } else {
+      previewBody.innerHTML = '<p>No preview for this file type. Use the download button below to save it.</p>';
+    }
+  }
+
+  function closePreview() {
+    previewModal.hidden = true;
+    previewEntry = null;
+    if (previewUrl) { URL.revokeObjectURL(previewUrl); previewUrl = null; }
+  }
+
+  previewClose.addEventListener('click', closePreview);
+  previewModal.addEventListener('click', function (ev) {
+    if (ev.target === previewModal) closePreview();
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && !previewModal.hidden) closePreview();
+  });
+  previewDownload.addEventListener('click', function () {
+    if (previewEntry) downloadEntry(previewEntry);
+  });
+
+  // File picking + drag & drop
+  browseBtn.addEventListener('click', function (ev) {
+    ev.stopPropagation();
+    fileInput.click();
+  });
+  dropzone.addEventListener('click', function () { fileInput.click(); });
+  dropzone.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); fileInput.click(); }
+  });
+  fileInput.addEventListener('change', function () {
+    if (fileInput.files.length > 0) loadZip(fileInput.files[0]);
+    fileInput.value = '';
+  });
+
+  ['dragenter', 'dragover'].forEach(function (evt) {
+    dropzone.addEventListener(evt, function (ev) {
+      ev.preventDefault();
+      dropzone.classList.add('drag-over');
+    });
+  });
+  ['dragleave', 'drop'].forEach(function (evt) {
+    dropzone.addEventListener(evt, function (ev) {
+      ev.preventDefault();
+      dropzone.classList.remove('drag-over');
+    });
+  });
+  dropzone.addEventListener('drop', function (ev) {
+    var file = ev.dataTransfer.files && ev.dataTransfer.files[0];
+    if (file) loadZip(file);
+  });
+  window.addEventListener('dragover', function (ev) { ev.preventDefault(); });
+  window.addEventListener('drop', function (ev) { ev.preventDefault(); });
+})();

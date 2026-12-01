@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online ZIP Extractor — Open &amp; Download Files from ZIP</title>
+<meta name="description" content="Free online ZIP extractor. Open any ZIP file in your browser, browse the files inside, preview images and text, and download what you need. 100% private — your files never leave your device.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23059669'/%3E%3Ctext x='16' y='21' font-size='15' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EZIP%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">ZIP</span>
+    <div>
+      <h1>ZIP Extractor</h1>
+      <p class="tagline">Open any ZIP file right in your browser</p>
+    </div>
+  </div>
+  <span class="privacy-badge">100% private — nothing is uploaded</span>
+</header>
+
+<main>
+  <section class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose a ZIP file">
+    <div class="drop-icon" aria-hidden="true">📦</div>
+    <p class="drop-title">Drop a ZIP file here</p>
+    <p class="drop-sub">or <button class="link-btn" id="browseBtn" type="button">browse your files</button></p>
+    <p class="drop-note">.zip files only &middot; works fully offline after load &middot; password-protected ZIPs are not supported</p>
+    <input type="file" id="fileInput" accept=".zip,application/zip,application/x-zip-compressed" hidden>
+  </section>
+
+  <div class="error" id="errorBox" hidden></div>
+
+  <section class="results" id="results" hidden>
+    <div class="file-summary">
+      <div>
+        <strong id="zipName">—</strong>
+        <span class="muted" id="zipStats">—</span>
+      </div>
+      <div class="summary-actions">
+        <input type="search" id="filterInput" placeholder="Filter files…" aria-label="Filter files">
+        <button id="downloadSelectedBtn" type="button" disabled>Download selected as ZIP</button>
+        <button id="resetBtn" type="button" class="ghost">Open another ZIP</button>
+      </div>
+    </div>
+
+    <div class="select-row">
+      <label><input type="checkbox" id="selectAll"> Select all files</label>
+      <span class="muted" id="selectionInfo"></span>
+    </div>
+
+    <ul class="tree" id="fileTree"></ul>
+    <p class="muted empty-note" id="noMatchNote" hidden>No files match your filter.</p>
+  </section>
+
+  <section class="how">
+    <h2>How it works</h2>
+    <ol>
+      <li><strong>Choose a ZIP file</strong> — drag it onto the box above or browse for it.</li>
+      <li><strong>Browse the contents</strong> — folders open and close, files show their real size.</li>
+      <li><strong>Download what you need</strong> — one file at a time, a whole folder as a ZIP, or your selection as a new ZIP.</li>
+    </ol>
+    <p class="muted">Your ZIP is read entirely in your browser with JSZip. It is never uploaded to any server, so your files stay private. The tool opens standard ZIP files; RAR, 7z and password-protected ZIPs are not supported.</p>
+  </section>
+</main>
+
+<footer>
+  <p class="muted">ZIP Extractor — free, private, no sign-up. Built with <a href="https://stuk.github.io/jszip/" target="_blank" rel="noopener">JSZip</a>.</p>
+</footer>
+
+<div class="modal" id="previewModal" hidden>
+  <div class="modal-card">
+    <div class="modal-head">
+      <strong id="previewName">Preview</strong>
+      <button id="previewClose" type="button" aria-label="Close preview">&times;</button>
+    </div>
+    <div class="modal-body" id="previewBody"></div>
+    <div class="modal-foot">
+      <button id="previewDownload" type="button">Download this file</button>
+    </div>
+  </div>
+</div>
+
+<script src="jszip.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
