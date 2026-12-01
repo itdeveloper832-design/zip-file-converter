@@ -43,6 +43,19 @@
     return i === -1 ? p : p.slice(i + 1);
   }
 
+  // System junk files that ZIP tools hide but JSZip lists: macOS metadata
+  // (__MACOSX, AppleDouble "._" files, .DS_Store) and Windows junk
+  // (Thumbs.db, desktop.ini). These are never the user's files — an
+  // offline extractor never shows them, so neither do we.
+  function isJunkEntry(path) {
+    var lower = path.toLowerCase();
+    var base = baseName(path).toLowerCase();
+    if (lower === '__macosx' || lower.indexOf('__macosx/') === 0 || lower.indexOf('/__macosx/') !== -1) return true;
+    if (base === '.ds_store' || base === 'thumbs.db' || base === 'desktop.ini') return true;
+    if (base.indexOf('._') === 0) return true;
+    return false;
+  }
+
   function formatSize(bytes) {
     if (bytes === 0) return '0 B';
     if (bytes < 1024) return bytes + ' B';
@@ -77,7 +90,11 @@
       currentZip = zip;
       currentZipDisplayName = file.name;
       currentZipFileName = file.name.replace(/\.[^.]+$/, '');
-      entries = Object.keys(zip.files).sort().map(function (path) {
+      var skippedJunk = 0;
+      entries = Object.keys(zip.files).sort().filter(function (path) {
+        if (isJunkEntry(path)) { skippedJunk++; return false; }
+        return true;
+      }).map(function (path) {
         var obj = zip.files[path];
         return { path: path, dir: obj.dir, size: (obj._data && obj._data.uncompressedSize) || 0, obj: obj, selected: false };
       });
@@ -96,6 +113,11 @@
         zipNote.hidden = true;
       } else {
         zipNote.textContent = 'Note: "' + file.name + '" is not a .zip file. Some files are ZIPs in disguise — for example, an Excel .xlsx file is a ZIP containing XML files, so that is what is listed below.';
+        zipNote.hidden = false;
+      }
+      if (skippedJunk > 0) {
+        var junkMsg = skippedJunk + (skippedJunk === 1 ? ' hidden system file' : ' hidden system files') + ' skipped (__MACOSX, .DS_Store, etc.) — only your original files are listed below.';
+        zipNote.textContent = (zipNote.hidden ? '' : zipNote.textContent + ' ') + junkMsg;
         zipNote.hidden = false;
       }
       setBusy(false);
@@ -326,7 +348,9 @@
     files.forEach(function (e) {
       var rel = prefix ? e.path.slice(prefix.length) : e.path;
       e.obj.async('uint8array').then(function (data) {
-        out.file(rel, data);
+        // Keep the folder itself in the output ZIP, so it opens as one
+        // folder with the files inside — like an offline extractor.
+        out.file((node.name ? node.name + '/' : '') + rel, data);
         done++;
         if (done === files.length) {
           out.generateAsync({ type: 'blob' }).then(function (blob) {
