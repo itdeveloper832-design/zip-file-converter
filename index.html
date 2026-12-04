@@ -3,70 +3,199 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Online ZIP Extractor — Open &amp; Download Files from ZIP</title>
-<meta name="description" content="Free online ZIP extractor. Open any ZIP file in your browser, browse the files inside, preview images and text, and download what you need. 100% private — your files never leave your device.">
+<title>ZIP Extractor &ndash; Unzip Files Online Free in Your Browser</title>
+<meta name="description" content="Unzip files online free &mdash; open any ZIP in your browser, browse its folders, preview files and download what you need. Private: nothing is uploaded.">
+<link rel="canonical" href="https://unzipfileonline.com/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ZIP Extractor &ndash; Unzip Files Online Free in Your Browser">
+<meta property="og:description" content="Unzip files online free &mdash; open any ZIP in your browser, browse its folders, preview files and download what you need. Private: nothing is uploaded.">
+<meta property="og:url" content="https://unzipfileonline.com/">
+<meta property="og:site_name" content="UnzipFileOnline">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ZIP Extractor &ndash; Unzip Files Online Free in Your Browser">
+<meta name="twitter:description" content="Unzip files online free &mdash; open any ZIP in your browser, browse its folders, preview files and download what you need. Private: nothing is uploaded.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23059669'/%3E%3Ctext x='16' y='21' font-size='15' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EZIP%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#059669">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="install.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "ZIP Extractor — Unzip Files Online",
+      "url": "https://unzipfileonline.com/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (Web browser)",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "description": "Free online ZIP extractor. Open any ZIP file in your browser, browse the files inside, preview images and text, and download what you need. 100% private — your files never leave your device."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Is this ZIP extractor free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Unzipping ZIP files here is completely free, with no sign-up, no account and no limits on how many ZIP files you open." } },
+        { "@type": "Question", "name": "Are my files uploaded to a server?", "acceptedAnswer": { "@type": "Answer", "text": "No. Your ZIP file is read entirely in your browser with JavaScript. Nothing is uploaded to any server, so your files stay private on your device." } },
+        { "@type": "Question", "name": "Can I open RAR or 7z files here?", "acceptedAnswer": { "@type": "Answer", "text": "Not yet. This tool opens standard ZIP archives only. For RAR or 7z files, use a free desktop app such as 7-Zip." } },
+        { "@type": "Question", "name": "Can I open a password-protected ZIP file?", "acceptedAnswer": { "@type": "Answer", "text": "No. Password-protected ZIPs are not supported. Use a desktop program such as 7-Zip, or the archive tool built into your operating system, which will ask for the password." } },
+        { "@type": "Question", "name": "Why does my Excel file show XML files instead of CSVs?", "acceptedAnswer": { "@type": "Answer", "text": "An Excel .xlsx file is itself a ZIP file containing XML files. If you open one here, those XML files are what you will see — there are no CSV files inside it to extract. Upload a real .zip file to see its contents." } },
+        { "@type": "Question", "name": "Is there a size limit?", "acceptedAnswer": { "@type": "Answer", "text": "There is no fixed size limit. The ZIP is read into your browser's memory, so very large archives may take a moment, especially on phones." } }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <header class="topbar">
   <div class="brand">
     <span class="logo">ZIP</span>
     <div>
-      <h1>ZIP Extractor</h1>
-      <p class="tagline">Open any ZIP file right in your browser</p>
+      <span class="brand-name">UnzipFileOnline</span>
+      <p class="tagline">Free online ZIP extractor</p>
     </div>
   </div>
-  <span class="privacy-badge">100% private — nothing is uploaded</span>
+  <nav class="topnav" aria-label="Main navigation">
+    <a href="#tool">Extractor</a>
+    <a href="#how">How it works</a>
+    <a href="#features">Features</a>
+    <a href="#faq">FAQ</a>
+    <a href="guides.html">Guides</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <span class="privacy-badge">100% private &mdash; nothing is uploaded</span>
+  <button class="install-btn" id="installBtn" type="button" hidden>Install App</button>
 </header>
 
 <main>
-  <section class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose a ZIP file">
-    <div class="drop-icon" aria-hidden="true">📦</div>
-    <p class="drop-title">Drop a ZIP file here</p>
-    <p class="drop-sub">or <button class="link-btn" id="browseBtn" type="button">browse your files</button></p>
-    <p class="drop-note">.zip files only &middot; works fully offline after load &middot; password-protected ZIPs are not supported</p>
-    <input type="file" id="fileInput" accept=".zip,application/zip,application/x-zip-compressed" hidden>
+  <section class="hero" id="tool">
+    <h1>Unzip Files Online &mdash; Free ZIP Extractor</h1>
+    <p class="hero-sub">Open any ZIP file right in your browser. Browse the folders inside, preview images and text, and download exactly what you need &mdash; no software to install, no sign-up, no upload.</p>
+
+    <section class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose a ZIP file">
+      <div class="drop-icon" aria-hidden="true">&#128230;</div>
+      <p class="drop-title">Drop a ZIP file here</p>
+      <p class="drop-sub">or <button class="link-btn" id="browseBtn" type="button">browse your files</button></p>
+      <p class="drop-note">.zip files only &middot; works fully offline after load &middot; password-protected ZIPs are not supported</p>
+      <input type="file" id="fileInput" accept=".zip,application/zip,application/x-zip-compressed" hidden>
+    </section>
+
+    <div class="error" id="errorBox" hidden></div>
+
+    <section class="results" id="results" hidden>
+      <p class="muted" id="zipNote" hidden></p>
+      <div class="file-summary">
+        <div>
+          <strong id="zipName">&mdash;</strong>
+          <span class="muted" id="zipStats">&mdash;</span>
+        </div>
+        <div class="summary-actions">
+          <input type="search" id="filterInput" placeholder="Filter files&hellip;" aria-label="Filter files">
+          <button id="downloadSelectedBtn" type="button" disabled>Download selected as ZIP</button>
+          <button id="resetBtn" type="button" class="ghost">Open another ZIP</button>
+        </div>
+      </div>
+
+      <div class="select-row">
+        <label><input type="checkbox" id="selectAll"> Select all files</label>
+        <span class="muted" id="selectionInfo"></span>
+      </div>
+
+      <ul class="tree" id="fileTree"></ul>
+      <p class="muted empty-note" id="noMatchNote" hidden>No files match your filter.</p>
+    </section>
+
+    <ul class="trust-strip" aria-label="Why use this tool">
+      <li><strong>Free</strong> &mdash; no cost, no account</li>
+      <li><strong>Private</strong> &mdash; files never leave your device</li>
+      <li><strong>No install</strong> &mdash; works in any browser</li>
+      <li><strong>Offline-ready</strong> &mdash; works after the page loads</li>
+    </ul>
   </section>
 
-  <div class="error" id="errorBox" hidden></div>
-
-  <section class="results" id="results" hidden>
-    <p class="muted" id="zipNote" hidden></p>
-    <div class="file-summary">
-      <div>
-        <strong id="zipName">—</strong>
-        <span class="muted" id="zipStats">—</span>
-      </div>
-      <div class="summary-actions">
-        <input type="search" id="filterInput" placeholder="Filter files…" aria-label="Filter files">
-        <button id="downloadSelectedBtn" type="button" disabled>Download selected as ZIP</button>
-        <button id="resetBtn" type="button" class="ghost">Open another ZIP</button>
-      </div>
-    </div>
-
-    <div class="select-row">
-      <label><input type="checkbox" id="selectAll"> Select all files</label>
-      <span class="muted" id="selectionInfo"></span>
-    </div>
-
-    <ul class="tree" id="fileTree"></ul>
-    <p class="muted empty-note" id="noMatchNote" hidden>No files match your filter.</p>
-  </section>
-
-  <section class="how">
-    <h2>How it works</h2>
-    <ol>
-      <li><strong>Choose a ZIP file</strong> — drag it onto the box above or browse for it.</li>
-      <li><strong>Browse the contents</strong> — folders open and close, files show their real size.</li>
-      <li><strong>Download what you need</strong> — one file at a time, a whole folder as a ZIP, or your selection as a new ZIP.</li>
+  <section class="how" id="how">
+    <h2>How to unzip a file online</h2>
+    <ol class="steps">
+      <li><strong>Choose a ZIP file</strong> &mdash; drag it onto the box above or browse for it.</li>
+      <li><strong>Browse the contents</strong> &mdash; folders open and close, files show their real size, and you can preview images and text.</li>
+      <li><strong>Download what you need</strong> &mdash; one file at a time, a whole folder as a ZIP, or your selection as a new ZIP.</li>
     </ol>
     <p class="muted">Your ZIP is read entirely in your browser with JSZip. It is never uploaded to any server, so your files stay private. The tool opens standard ZIP files; RAR, 7z and password-protected ZIPs are not supported.</p>
+  </section>
+
+  <section class="features" id="features">
+    <h2>What this ZIP extractor can do</h2>
+    <div class="feature-grid">
+      <article>
+        <h3>Browse the full folder tree</h3>
+        <p>See every file and folder inside the ZIP, with real sizes. Folders open and close, and a search box filters the list instantly.</p>
+      </article>
+      <article>
+        <h3>Preview before you download</h3>
+        <p>Click any file to preview it &mdash; images, text, code and more &mdash; so you only download the files you actually need.</p>
+      </article>
+      <article>
+        <h3>Download a folder as a ZIP</h3>
+        <p>Download one file, a whole folder, or your own selection. A folder download comes back as one folder with its files inside, just like a desktop extractor.</p>
+      </article>
+      <article>
+        <h3>No junk files</h3>
+        <p>Hidden system files (<code>__MACOSX</code>, <code>.DS_Store</code>, <code>Thumbs.db</code>) are kept out of the list, so you only ever see your original files.</p>
+      </article>
+      <article>
+        <h3>Office files explained</h3>
+        <p>An Excel, Word or PowerPoint file is itself a ZIP of XML files. If you open one, the tool says so plainly instead of silently listing its internals.</p>
+      </article>
+      <article>
+        <h3>100% private by design</h3>
+        <p>Everything runs on your device. No upload, no account, no tracking, and the page keeps working offline once it has loaded.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="about">
+    <h2>Extract ZIP files online without installing anything</h2>
+    <p>A ZIP file bundles many files and folders into one archive so it is smaller and easier to share. Normally you need an app to open one &mdash; but this free ZIP extractor opens it right in your browser. Drop the ZIP on the box above and you can look inside, check file sizes, preview images and documents, and save the files you want. Nothing is sent to a server, so the contents of your ZIP stay on your own computer. It works on Windows, Mac, Linux, Android and iPhone, in any modern browser.</p>
+  </section>
+
+  <section class="faq" id="faq">
+    <h2>Frequently asked questions</h2>
+    <details>
+      <summary>Is this ZIP extractor free?</summary>
+      <p>Yes. Unzipping ZIP files here is completely free, with no sign-up, no account and no limits on how many ZIP files you open.</p>
+    </details>
+    <details>
+      <summary>Are my files uploaded to a server?</summary>
+      <p>No. Your ZIP file is read entirely in your browser with JavaScript. Nothing is uploaded to any server, so your files stay private on your device.</p>
+    </details>
+    <details>
+      <summary>Can I open RAR or 7z files here?</summary>
+      <p>Not yet. This tool opens standard ZIP archives only. For RAR or 7z files, use a free desktop app such as 7-Zip.</p>
+    </details>
+    <details>
+      <summary>Can I open a password-protected ZIP file?</summary>
+      <p>No. Password-protected ZIPs are not supported. Use a desktop program such as 7-Zip, or the archive tool built into your operating system, which will ask for the password.</p>
+    </details>
+    <details>
+      <summary>Why does my Excel file show XML files instead of CSVs?</summary>
+      <p>An Excel .xlsx file is itself a ZIP file containing XML files. If you open one here, those XML files are what you will see &mdash; there are no CSV files inside it to extract. Upload a real .zip file to see its contents.</p>
+    </details>
+    <details>
+      <summary>Is there a size limit?</summary>
+      <p>There is no fixed size limit. The ZIP is read into your browser's memory, so very large archives may take a moment, especially on phones.</p>
+    </details>
   </section>
 </main>
 
 <footer>
-  <p class="muted">ZIP Extractor — free, private, no sign-up. Built with <a href="https://stuk.github.io/jszip/" target="_blank" rel="noopener">JSZip</a>.</p>
+  <p><strong>UnzipFileOnline</strong> &mdash; free online ZIP extractor. Open a ZIP file in your browser, browse what is inside, and download what you need. No upload, no sign-up.</p>
+  <p><a href="about.html">About</a> &middot; <a href="contact.html">Contact</a> &middot; <a href="privacy-policy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="guides.html">Guides</a></p>
+  <p class="muted">Guides: <a href="how-to-unzip-files-online.html">Unzip a file online</a> &middot; <a href="how-to-unzip-files-on-windows.html">Extract a ZIP on Windows</a> &middot; <a href="how-to-unzip-files-on-mac.html">Unzip files on Mac</a> &middot; <a href="how-to-open-zip-files-on-android.html">Open a ZIP on Android</a> &middot; <a href="how-to-open-zip-files-on-iphone.html">Open a ZIP on iPhone</a> &middot; <a href="what-is-a-zip-file.html">What is a ZIP file?</a></p>
+  <p class="muted">Built with <a href="https://stuk.github.io/jszip/" target="_blank" rel="noopener">JSZip</a>. Your files never leave your device.</p>
 </footer>
 
 <div class="modal" id="previewModal" hidden>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About UnzipFileOnline — Free ZIP Extractor</title>
+<meta name="description" content="About UnzipFileOnline — a free ZIP extractor that runs in your browser. Learn what it does, how it works, and its limits.">
+<link rel="canonical" href="https://unzipfileonline.com/about.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:title" content="About UnzipFileOnline — Free ZIP Extractor">
+<meta property="og:description" content="About UnzipFileOnline — a free ZIP extractor that runs in your browser. Learn what it does, how it works, and its limits.">
+<meta property="og:url" content="https://unzipfileonline.com/about.html">
+<meta property="og:site_name" content="UnzipFileOnline">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="About UnzipFileOnline — Free ZIP Extractor">
+<meta name="twitter:description" content="About UnzipFileOnline — a free ZIP extractor that runs in your browser. Learn what it does, how it works, and its limits.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23059669'/%3E%3Ctext x='16' y='21' font-size='15' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EZIP%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#059669">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="install.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">ZIP</span>
+    <div>
+      <span class="brand-name">UnzipFileOnline</span>
+      <p class="tagline">Free online ZIP extractor</p>
+    </div>
+  </div>
+  <nav class="topnav" aria-label="Main navigation">
+    <a href="index.html">Extractor</a>
+    <a href="guides.html">Guides</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <span class="privacy-badge">100% private &mdash; nothing is uploaded</span>
+  <button class="install-btn" id="installBtn" type="button" hidden>Install App</button>
+</header>
+<main>
+<article class="page">
+<h1>About UnzipFileOnline</h1>
+
+<p>UnzipFileOnline is a free online ZIP extractor. You drop a ZIP file onto the page, and it shows you everything inside — folders, files, sizes — right there in your browser. From there you can download a single file, or a whole folder, without extracting the entire archive first.</p>
+
+<h2>Why this exists</h2>
+
+<p>Most of the time, you don't need a full extraction program. You got a ZIP in an email, or downloaded one from somewhere, and you just want to know what's in it — or pull out one document and move on. Installing a desktop extractor for that is overkill, and uploading the file to a random website is a bad idea when the archive might contain something personal.</p>
+
+<p>So this tool does the job in the browser, with nothing to install and nothing uploaded. It was built for that one simple moment: open the ZIP, look inside, grab what you need, done.</p>
+
+<h2>How it works</h2>
+
+<p>When you open a ZIP here, the file is read by your own browser using JSZip, a small open-source JavaScript library. The archive is unpacked in memory on your device — it is never sent to a server, because there is no server involved in the extraction at all. That is also why the tool works without an account, a sign-up, or any download.</p>
+
+<p>Try it on the <a href="index.html">extractor</a>. If you want step-by-step help, the <a href="guides.html">guides</a> walk through common tasks like opening a ZIP on your phone or downloading a single file from a large archive.</p>
+
+<h2>What it can and can't do</h2>
+
+<p>Honest limits, so there are no surprises:</p>
+
+<ol class="steps">
+<li><strong>Standard ZIP files only.</strong> RAR, 7z, and other archive formats are not supported, and neither are password-protected ZIPs. If your file is one of those, you will need a desktop tool that handles that format.</li>
+<li><strong>Office files are ZIPs too.</strong> If you open an .xlsx, .docx, or .pptx file here, you will see its inner XML files and folders — because that is literally what an Office file is: a ZIP with a different extension. It is not a bug; it is just how those formats work.</li>
+<li><strong>System junk is hidden.</strong> Files like __MACOSX, .DS_Store, and Thumbs.db are filtered out of the listing. They are clutter your operating system left behind, not part of the archive's real contents, so the tool skips them and tells you how many were hidden.</li>
+<li><strong>Folder downloads stay folders.</strong> When you download a folder, you get back one folder with its files inside — the same shape as an offline extractor would give you — instead of a flat pile of loose files.</li>
+</ol>
+
+<p>That is the whole idea: a small, honest tool that does one job well and stays out of your way. If something about it could be better, the <a href="contact.html">contact page</a> explains how to report it.</p>
+</article>
+</main>
+<footer>
+  <p><strong>UnzipFileOnline</strong> &mdash; free online ZIP extractor. Open a ZIP file in your browser, browse what is inside, and download what you need. No upload, no sign-up.</p>
+  <p><a href="about.html">About</a> &middot; <a href="contact.html">Contact</a> &middot; <a href="privacy-policy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="guides.html">Guides</a></p>
+  <p class="muted">Built with <a href="https://stuk.github.io/jszip/" target="_blank" rel="noopener">JSZip</a>. Your files never leave your device.</p>
+</footer>
+</body>
+</html>
