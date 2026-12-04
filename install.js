@@ -6,6 +6,7 @@
 (function () {
   var deferredPrompt = null;
   var installBtn = null;
+  var wired = false;
 
   function showButton() {
     if (installBtn && deferredPrompt) {
@@ -34,9 +35,10 @@
 
   function init() {
     installBtn = document.getElementById("installBtn");
-    if (!installBtn) {
+    if (!installBtn || wired) {
       return;
     }
+    wired = true;
     showButton();
     installBtn.addEventListener("click", function () {
       if (!deferredPrompt) {
@@ -66,4 +68,8 @@
   } else {
     init();
   }
+
+  // The header (and its Install App button) is injected by includes.js
+  // after the page loads — re-run init once it lands.
+  document.addEventListener("header-loaded", init);
 })();
