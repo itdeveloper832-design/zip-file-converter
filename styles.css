@@ -78,15 +78,6 @@ body {
 }
 .topnav a:hover { background: var(--green-light); color: var(--green-dark); }
 .topnav a.active { background: var(--green-pale); color: var(--green-dark); }
-.privacy-badge {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--green-dark);
-  background: var(--green-pale);
-  border-radius: 999px;
-  padding: 6px 12px;
-  white-space: nowrap;
-}
 .install-btn {
   background: var(--green);
   color: #fff;
@@ -316,11 +307,15 @@ button.small { padding: 4px 10px; font-size: 13px; }
 
 section h2 { font-size: 22px; margin-bottom: 12px; }
 
+@media (max-width: 1020px) {
+  .topnav { order: 3; width: 100%; }
+  .install-btn { margin-left: auto; }
+}
+
 @media (max-width: 720px) {
   .header-inner { gap: 10px; }
   .brand { margin-right: 0; }
   .topnav { order: 3; width: 100%; }
-  .privacy-badge { display: none; }
   .footer-inner { grid-template-columns: 1fr 1fr; gap: 24px; padding: 32px 16px 20px; }
   .footer-brand { grid-column: 1 / -1; }
 }
