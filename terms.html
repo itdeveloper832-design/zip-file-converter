@@ -32,22 +32,24 @@
 <script src="install.js" defer></script>
 </head>
 <body>
-<header class="topbar">
-  <div class="brand">
-    <span class="logo">ZIP</span>
-    <div>
-      <span class="brand-name">UnzipFileOnline</span>
-      <p class="tagline">Free online ZIP extractor</p>
-    </div>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <span class="logo">ZIP</span>
+      <span class="brand-text">
+        <span class="brand-name">UnzipFileOnline</span>
+        <span class="tagline">Free online ZIP extractor</span>
+      </span>
+    </a>
+    <nav class="topnav" aria-label="Main navigation">
+      <a href="index.html">Extractor</a>
+      <a href="guides.html">Guides</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <span class="privacy-badge">100% private &mdash; nothing is uploaded</span>
+    <button class="install-btn" id="installBtn" type="button" hidden>Install App</button>
   </div>
-  <nav class="topnav" aria-label="Main navigation">
-    <a href="index.html">Extractor</a>
-    <a href="guides.html">Guides</a>
-    <a href="about.html">About</a>
-    <a href="contact.html">Contact</a>
-  </nav>
-  <span class="privacy-badge">100% private &mdash; nothing is uploaded</span>
-  <button class="install-btn" id="installBtn" type="button" hidden>Install App</button>
 </header>
 <main>
 <article class="page">
@@ -86,10 +88,50 @@
 <p>Questions about these terms? The <a href="contact.html">contact page</a> explains how to reach the maintainer.</p>
 </article>
 </main>
-<footer>
-  <p><strong>UnzipFileOnline</strong> &mdash; free online ZIP extractor. Open a ZIP file in your browser, browse what is inside, and download what you need. No upload, no sign-up.</p>
-  <p><a href="about.html">About</a> &middot; <a href="contact.html">Contact</a> &middot; <a href="privacy-policy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="guides.html">Guides</a></p>
-  <p class="muted">Built with <a href="https://stuk.github.io/jszip/" target="_blank" rel="noopener">JSZip</a>. Your files never leave your device.</p>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="index.html">
+        <span class="logo">ZIP</span>
+        <span class="brand-text">
+          <span class="brand-name">UnzipFileOnline</span>
+          <span class="tagline">Free online ZIP extractor</span>
+        </span>
+      </a>
+      <p>Free online ZIP extractor. Open a ZIP file in your browser, browse what is inside, and download what you need. No upload, no sign-up.</p>
+    </div>
+    <div class="footer-col">
+      <h3>Tool</h3>
+      <ul>
+        <li><a href="index.html">Extractor</a></li>
+        <li><a href="guides.html">Guides</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3>Guides</h3>
+      <ul>
+        <li><a href="how-to-unzip-files-online.html">Unzip a file online</a></li>
+        <li><a href="how-to-unzip-files-on-windows.html">Extract a ZIP on Windows</a></li>
+        <li><a href="how-to-unzip-files-on-mac.html">Unzip files on Mac</a></li>
+        <li><a href="how-to-open-zip-files-on-android.html">Open a ZIP on Android</a></li>
+        <li><a href="how-to-open-zip-files-on-iphone.html">Open a ZIP on iPhone</a></li>
+        <li><a href="what-is-a-zip-file.html">What is a ZIP file?</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3>Legal</h3>
+      <ul>
+        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 UnzipFileOnline. All rights reserved.</span>
+    <span>Built with <a href="https://stuk.github.io/jszip/" target="_blank" rel="noopener">JSZip</a> &middot; Your files never leave your device.</span>
+  </div>
 </footer>
 </body>
 </html>
