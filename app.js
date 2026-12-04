@@ -11,6 +11,8 @@
   var zipNote = document.getElementById('zipNote');
   var filterInput = document.getElementById('filterInput');
   var downloadSelectedBtn = document.getElementById('downloadSelectedBtn');
+  var downloadAllFolderBtn = document.getElementById('downloadAllFolderBtn');
+  var folderStatus = document.getElementById('folderStatus');
   var resetBtn = document.getElementById('resetBtn');
   var selectAll = document.getElementById('selectAll');
   var selectionInfo = document.getElementById('selectionInfo');
@@ -301,6 +303,7 @@
     zipName.textContent = currentZipDisplayName;
     zipStats.textContent = ' — ' + files.length + ' files · ' + formatSize(total) + ' uncompressed';
     filterInput.value = '';
+    folderStatus.textContent = '';
     selectAll.checked = false;
     updateSelection();
     renderTree();
@@ -365,6 +368,68 @@
     });
   }
 
+  // "Download all to folder" — saves every file into a real folder on the
+  // user's device (not a ZIP), preserving the ZIP's folder structure, so a
+  // 20-file archive lands as one organised folder. Uses the File System
+  // Access API, which is Chrome/Edge only; the button is hidden where the
+  // API does not exist (Safari/Firefox — those users use "Download
+  // selected as ZIP" instead).
+  if (!('showDirectoryPicker' in window)) {
+    downloadAllFolderBtn.hidden = true;
+  }
+
+  async function writeEntryToDir(dirHandle, path, blob) {
+    var parts = path.split('/').filter(function (p) { return p !== ''; });
+    var dir = dirHandle;
+    for (var i = 0; i < parts.length - 1; i++) {
+      dir = await dir.getDirectoryHandle(parts[i], { create: true });
+    }
+    var fileHandle = await dir.getFileHandle(parts[parts.length - 1], { create: true });
+    var writable = await fileHandle.createWritable();
+    await writable.write(blob);
+    await writable.close();
+  }
+
+  async function downloadAllToFolder() {
+    var files = entries.filter(function (e) { return !e.dir; });
+    if (files.length === 0) return;
+    var baseDir;
+    try {
+      baseDir = await window.showDirectoryPicker({ mode: 'readwrite' });
+    } catch (err) {
+      return; // user cancelled the folder picker
+    }
+    // One folder for the whole extraction, named after the ZIP, so all the
+    // files land together in a single folder instead of loose in Downloads.
+    var outDir;
+    try {
+      outDir = await baseDir.getDirectoryHandle(currentZipFileName || 'extracted', { create: true });
+    } catch (err) {
+      showError('Could not create a folder there. Pick a different folder and try again.');
+      return;
+    }
+    downloadAllFolderBtn.disabled = true;
+    folderStatus.textContent = 'Saving 0/' + files.length + ' files…';
+    var done = 0;
+    var failed = 0;
+    for (var i = 0; i < files.length; i++) {
+      try {
+        var blob = await files[i].obj.async('blob');
+        await writeEntryToDir(outDir, files[i].path, blob);
+        done++;
+      } catch (err) {
+        failed++;
+      }
+      folderStatus.textContent = 'Saving ' + (done + failed) + '/' + files.length + ' files…';
+    }
+    downloadAllFolderBtn.disabled = false;
+    folderStatus.textContent = failed > 0
+      ? 'Saved ' + done + ' of ' + files.length + ' files (' + failed + ' could not be read — they may be encrypted).'
+      : 'All ' + files.length + ' files saved to the "' + (currentZipFileName || 'extracted') + '" folder.';
+  }
+
+  downloadAllFolderBtn.addEventListener('click', downloadAllToFolder);
+
   downloadSelectedBtn.addEventListener('click', function () {
     var selected = entries.filter(function (e) { return !e.dir && e.selected; });
     if (selected.length === 0) return;
@@ -403,6 +468,7 @@
     entries = [];
     zipNote.textContent = '';
     zipNote.hidden = true;
+    folderStatus.textContent = '';
     results.hidden = true;
     dropzone.style.display = '';
     fileTree.innerHTML = '';

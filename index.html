@@ -109,6 +109,7 @@
         <div class="summary-actions">
           <input type="search" id="filterInput" placeholder="Filter files&hellip;" aria-label="Filter files">
           <button id="downloadSelectedBtn" type="button" disabled>Download selected as ZIP</button>
+          <button id="downloadAllFolderBtn" type="button" title="Saves every file into a folder you pick — a real folder, not a ZIP. Works in Chrome and Edge.">Download all to folder</button>
           <button id="resetBtn" type="button" class="ghost">Open another ZIP</button>
         </div>
       </div>
@@ -116,6 +117,7 @@
       <div class="select-row">
         <label><input type="checkbox" id="selectAll"> Select all files</label>
         <span class="muted" id="selectionInfo"></span>
+        <span class="muted" id="folderStatus"></span>
       </div>
 
       <ul class="tree" id="fileTree"></ul>
