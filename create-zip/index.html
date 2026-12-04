@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="cwANf3YhQArPGxDvXu1mGg5NX8CbBYX9Y0K5ZOeX2l4" />
+<meta name="msvalidate.01" content="B0C98ADCACAB379AE270B05F347ED07F" />
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "znpiauyyha");
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create ZIP Online &ndash; Free ZIP File Maker in Your Browser</title>
+<meta name="description" content="Create a ZIP file online free &mdash; pick your files, name the archive, and download it as a ZIP. No upload, no sign-up. Works in your browser.">
+<link rel="canonical" href="https://unzipfileonline.com/create-zip/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Create ZIP Online &ndash; Free ZIP File Maker in Your Browser">
+<meta property="og:description" content="Create a ZIP file online free &mdash; pick your files, name the archive, and download it as a ZIP. No upload, no sign-up. Works in your browser.">
+<meta property="og:url" content="https://unzipfileonline.com/create-zip/">
+<meta property="og:site_name" content="UnzipFileOnline">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Create ZIP Online &ndash; Free ZIP File Maker in Your Browser">
+<meta name="twitter:description" content="Create a ZIP file online free &mdash; pick your files, name the archive, and download it as a ZIP. No upload, no sign-up. Works in your browser.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23059669'/%3E%3Ctext x='16' y='21' font-size='15' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EZIP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#059669">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<script src="/install.js" defer></script>
+<script src="/includes.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Create ZIP Online — Free ZIP File Maker",
+      "url": "https://unzipfileonline.com/create-zip/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (Web browser)",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "description": "Free online ZIP file maker. Pick your files, name the archive, and download it as a ZIP. 100% private — your files never leave your device."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Is this ZIP creator free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Creating ZIP files here is completely free, with no sign-up, no account and no limits on how many ZIPs you make." } },
+        { "@type": "Question", "name": "Are my files uploaded to a server?", "acceptedAnswer": { "@type": "Answer", "text": "No. Your files are compressed entirely in your browser with JavaScript. Nothing is uploaded to any server, so your files stay private on your device." } },
+        { "@type": "Question", "name": "Can I add a whole folder?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Drop a folder onto the box and its files are added with their folder structure kept, so the ZIP you download has the same folders inside." } },
+        { "@type": "Question", "name": "Is there a size limit?", "acceptedAnswer": { "@type": "Answer", "text": "There is no fixed size limit. The files are compressed in your browser's memory, so very large sets of files may take a moment, especially on phones." } },
+        { "@type": "Question", "name": "Can I create a ZIP on mobile?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The tool works in the browser on Android and iPhone, so you can create a ZIP file online on your phone without installing an app." } },
+        { "@type": "Question", "name": "Can I unzip the ZIP I just made?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Open the ZIP you just created with the free ZIP extractor on this site to check its contents, or open it with any standard ZIP tool on your computer or phone." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div id="site-header"></div>
+
+<main>
+  <section class="hero" id="tool">
+    <h1>Create ZIP Online &mdash; Free ZIP File Maker</h1>
+    <p class="hero-sub">This free ZIP file maker lets you create a ZIP file online right in your browser. Pick your files, name the archive, and download it as a ZIP &mdash; no software to install, no sign-up, no upload.</p>
+
+    <section class="dropzone" id="czDropzone" tabindex="0" role="button" aria-label="Choose files to zip">
+      <div class="drop-icon" aria-hidden="true">&#128230;</div>
+      <p class="drop-title">Drop files or a folder here</p>
+      <p class="drop-sub">or <button class="link-btn" id="czBrowseBtn" type="button">browse your files</button></p>
+      <p class="drop-note">Any file type &middot; works fully offline after load &middot; folders keep their structure inside the ZIP</p>
+      <input type="file" id="czFileInput" multiple hidden>
+    </section>
+
+    <div class="error" id="czError" hidden></div>
+
+    <section class="results" id="czResults" hidden>
+      <div class="file-summary">
+        <div>
+          <strong id="czFileCount">&mdash;</strong>
+          <span class="muted" id="czTotalSize">&mdash;</span>
+        </div>
+        <div class="summary-actions">
+          <label class="muted" for="czZipName">ZIP name</label>
+          <input type="text" id="czZipName" value="archive.zip" aria-label="ZIP file name" spellcheck="false">
+          <button id="czCreateBtn" type="button" disabled>Create ZIP &amp; Download</button>
+          <button id="czClearBtn" type="button" class="ghost">Clear all</button>
+        </div>
+      </div>
+
+      <div class="select-row">
+        <span class="muted">Files in this ZIP (duplicates are renamed automatically)</span>
+        <span class="muted" id="czStatus"></span>
+      </div>
+
+      <div id="czProgressWrap" hidden>
+        <progress id="czProgress" max="100" value="0"></progress>
+        <span class="muted" id="czProgressLabel">Compressing&hellip; 0%</span>
+      </div>
+
+      <ul class="tree" id="czFileList"></ul>
+    </section>
+
+    <ul class="trust-strip" aria-label="Why use this tool">
+      <li><strong>Free</strong> &mdash; no cost, no account</li>
+      <li><strong>Private</strong> &mdash; files never leave your device</li>
+      <li><strong>No install</strong> &mdash; works in any browser</li>
+      <li><strong>Folders kept</strong> &mdash; drop a folder, keep its structure</li>
+    </ul>
+  </section>
+
+  <section class="how" id="how">
+    <h2>How to create a ZIP file online in 3 steps</h2>
+    <ol class="steps">
+      <li><strong>Add your files</strong> &mdash; drag them onto the box above, drop a whole folder, or browse for them.</li>
+      <li><strong>Name the ZIP</strong> &mdash; type a name for the archive, or keep the default &ldquo;archive.zip&rdquo;.</li>
+      <li><strong>Download it</strong> &mdash; press Create ZIP &amp; Download and save the .zip file to your device.</li>
+    </ol>
+    <p class="muted">This browser-based ZIP compressor builds your ZIP entirely in your browser with JSZip &mdash; you compress files to ZIP online without installing software, and nothing is ever uploaded to any server, so your files stay private. Drop a folder and its structure is kept inside the ZIP, just like a desktop compressor.</p>
+  </section>
+
+  <section class="features" id="features">
+    <h2>What this ZIP compressor online can do</h2>
+    <div class="feature-grid">
+      <article>
+        <h3>Make a ZIP from any files</h3>
+        <p>Pick documents, photos, videos or any file type and compress them into one ZIP file online, free, in seconds.</p>
+      </article>
+      <article>
+        <h3>Drop a whole folder</h3>
+        <p>Drop a folder onto the box and its files are added with their folder structure kept, so the ZIP you download has the same folders inside.</p>
+      </article>
+      <article>
+        <h3>Name your archive</h3>
+        <p>Type any name for the ZIP before you create it &mdash; or keep the default. The .zip extension is added for you if you forget it.</p>
+      </article>
+      <article>
+        <h3>Remove files before zipping</h3>
+        <p>Added the wrong file? Remove it from the list with one click, or clear everything and start over &mdash; no re-upload needed.</p>
+      </article>
+      <article>
+        <h3>See sizes before you zip</h3>
+        <p>Every file shows its real size, and the total is shown up front, so you know exactly what is going into the archive.</p>
+      </article>
+      <article>
+        <h3>100% private by design</h3>
+        <p>Everything runs on your device. This ZIP creator works without upload &mdash; no upload, no account &mdash; and the page keeps working offline once it has loaded.</p>
+      </article>
+      <article>
+        <h3>Create a ZIP on mobile</h3>
+        <p>Make a ZIP file online on Android and iPhone right in your phone's browser &mdash; no app to install. Pick files from your phone and download the ZIP.</p>
+      </article>
+      <article>
+        <h3>Opens anywhere</h3>
+        <p>The ZIP you download is a standard ZIP archive. Open it with this site's <a href="/">free ZIP extractor</a>, or with any ZIP tool on Windows, Mac, Android or iPhone.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="about">
+    <h2>Create a ZIP file online free without installing anything</h2>
+    <p>A ZIP file bundles many files and folders into one archive so it is smaller and easier to share. Normally you need an app to make one &mdash; but this free online ZIP creator and zip compressor makes it right in your browser. Drop your files on the box above to create a ZIP online in seconds &mdash; name the archive, check the file list and sizes, and save the ZIP to your device. Nothing is sent to a server, so the contents of your files stay on your own computer. It works as a ZIP file maker for Windows, Mac, Linux, Android and iPhone, in any modern browser.</p>
+  </section>
+
+  <section class="faq" id="faq">
+    <h2>Frequently asked questions</h2>
+    <details>
+      <summary>Is this ZIP creator free?</summary>
+      <p>Yes. Creating ZIP files here is completely free, with no sign-up, no account and no limits on how many ZIPs you make.</p>
+    </details>
+    <details>
+      <summary>Are my files uploaded to a server?</summary>
+      <p>No. Your files are compressed entirely in your browser with JavaScript. Nothing is uploaded to any server, so your files stay private on your device.</p>
+    </details>
+    <details>
+      <summary>Can I add a whole folder?</summary>
+      <p>Yes. Drop a folder onto the box and its files are added with their folder structure kept, so the ZIP you download has the same folders inside.</p>
+    </details>
+    <details>
+      <summary>Is there a size limit?</summary>
+      <p>There is no fixed size limit. The files are compressed in your browser's memory, so very large sets of files may take a moment, especially on phones.</p>
+    </details>
+    <details>
+      <summary>Can I create a ZIP on mobile?</summary>
+      <p>Yes. The tool works in the browser on Android and iPhone, so you can create a ZIP file online on your phone without installing an app.</p>
+    </details>
+    <details>
+      <summary>Can I unzip the ZIP I just made?</summary>
+      <p>Yes. Open the ZIP you just created with the <a href="/">free ZIP extractor</a> on this site to check its contents, or open it with any standard ZIP tool on your computer or phone.</p>
+    </details>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="/jszip.min.js"></script>
+<script src="/create-zip.js"></script>
+</body>
+</html>

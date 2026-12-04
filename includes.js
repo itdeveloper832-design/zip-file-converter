@@ -16,6 +16,7 @@ async function loadIncludes() {
     // Mark the current page's nav link active.
     var path = window.location.pathname.replace(/\/$/, '') || '/';
     var nav = path === '/' ? 'home'
+      : path === '/create-zip' ? 'create-zip'
       : path === '/guides' || path.indexOf('/how-to-') === 0 || path === '/what-is-a-zip-file' ? 'guides'
       : path === '/about' ? 'about'
       : path === '/contact' ? 'contact' : null;
