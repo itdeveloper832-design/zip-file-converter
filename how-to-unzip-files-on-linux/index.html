@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="cwANf3YhQArPGxDvXu1mGg5NX8CbBYX9Y0K5ZOeX2l4" />
+<meta name="msvalidate.01" content="B0C98ADCACAB379AE270B05F347ED07F" />
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "znpiauyyha");
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Unzip Files on Linux (GUI &amp; Terminal)</title>
+<meta name="description" content="Unzip files on Linux with the Files app or the unzip command — install, list, extract to a folder, and the online option for a quick peek.">
+<link rel="canonical" href="https://unzipfileonline.com/how-to-unzip-files-on-linux/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How to Unzip Files on Linux (GUI &amp; Terminal)">
+<meta property="og:description" content="Unzip files on Linux with the Files app or the unzip command — install, list, extract to a folder, and the online option for a quick peek.">
+<meta property="og:url" content="https://unzipfileonline.com/how-to-unzip-files-on-linux/">
+<meta property="og:site_name" content="UnzipFileOnline">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="How to Unzip Files on Linux (GUI &amp; Terminal)">
+<meta name="twitter:description" content="Unzip files on Linux with the Files app or the unzip command — install, list, extract to a folder, and the online option for a quick peek.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23059669'/%3E%3Ctext x='16' y='21' font-size='15' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EZIP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#059669">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<script src="/install.js" defer></script>
+<script src="/includes.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do I need to install anything to unzip a file on Linux?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usually not — most desktop Linux systems can unzip files from the file manager with a right-click. The unzip command-line tool is already installed on many systems; on minimal or server installs you may need to add it with your package manager first."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I unzip a file to a different folder on Linux?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In the terminal, use unzip archive.zip -d /path/to/folder — the -d option chooses the destination. In the file manager, extract the archive where it sits, then move the resulting folder."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I see what is inside a ZIP without extracting it on Linux?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. In the terminal, unzip -l archive.zip lists the contents without extracting anything. In the file manager, double-clicking the ZIP opens it like a folder so you can look inside first."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Linux open RAR or 7z files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, with the right tools — install unrar or p7zip from your distribution's packages and the file manager will handle those formats. The online extractor on this site opens standard ZIP files only."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div id="site-header"></div>
+<main>
+<article class="page">
+<h1>How to unzip files on Linux — GUI and terminal</h1>
+<p>To unzip files on Linux you usually don't need to install anything: most desktop systems open ZIP archives from the file manager with a right-click, and the <code>unzip</code> command handles the rest from a terminal. This guide shows the easy way first — the file manager — then the terminal commands, which are the ones you need on a server or when you want to script the job. And if you only want a quick look inside an archive, or one file out of it, the <a href="/">free online extractor</a> does that in your browser with nothing installed.</p>
+<h2>Unzip files on Linux without the terminal</h2>
+<p>If you use Ubuntu, Fedora, Debian, Linux Mint or most other desktop distributions, the file manager already knows ZIP files. Find the archive, right-click it, and choose <strong>Extract Here</strong> — the files land in a folder next to the archive. In GNOME's Files app you can also double-click the ZIP: it opens like a folder, so you can look inside and drag out just the files you want. In KDE's Dolphin the same right-click menu is handled by Ark, which offers <strong>Extract Here</strong> and <strong>Extract To…</strong> if you want to pick the destination first.</p>
+<p>One habit worth keeping: extract into a folder of its own. Some archives contain a single top folder and some spill dozens of files loose — extracting into a fresh folder keeps your Downloads tidy either way.</p>
+<h2>Unzip from the terminal</h2>
+<p>The terminal way is one command, <code>unzip</code>. It is already installed on most desktop systems; on a minimal or server install you may need to add it first:</p>
+<ul>
+<li><code>sudo apt install unzip</code> — Ubuntu, Debian, Linux Mint and derivatives</li>
+<li><code>sudo dnf install unzip</code> — Fedora and current Red Hat derivatives</li>
+<li><code>sudo yum install unzip</code> — older Red Hat / CentOS systems</li>
+<li><code>sudo pacman -S unzip</code> — Arch Linux, Manjaro and derivatives</li>
+</ul>
+<p>Then the basics:</p>
+<ul>
+<li><code>unzip archive.zip</code> — extract everything into the current folder.</li>
+<li><code>unzip archive.zip -d /path/to/folder</code> — extract into a folder you choose. The folder is created if it doesn't exist.</li>
+<li><code>unzip -l archive.zip</code> — list what is inside without extracting anything. Useful before you trust an archive you downloaded.</li>
+<li><code>unzip -t archive.zip</code> — test the archive for errors without extracting it.</li>
+<li><code>unzip -q archive.zip</code> — quiet mode, no flood of filenames on screen.</li>
+<li><code>unzip -o archive.zip</code> — overwrite files without asking. Use <code>-n</code> instead if you never want to overwrite what is already there.</li>
+<li><code>unzip '*.zip'</code> — extract several ZIP files at once. Note the quotes: they stop the shell from expanding the wildcard before <code>unzip</code> sees it.</li>
+</ul>
+<p>Two details that save trouble: run the command from the folder where you want the files, or use <code>-d</code> — otherwise the archive's contents land wherever your terminal happens to be. And if a filename has spaces in it, wrap it in quotes, like <code>unzip "my files.zip"</code>.</p>
+<h2>Unzip a password-protected ZIP on Linux</h2>
+<p>If the archive has a password, <code>unzip</code> will simply ask for it when you run the command — type it in and press Enter. You can also pass it with <code>unzip -P yourpassword archive.zip</code>, but that leaves the password in your shell history, so the prompt is the safer habit. The file manager asks for the password the same way when you extract a locked archive. Note that this site's online extractor cannot open password-protected ZIPs at all — for those, your Linux system is the right tool.</p>
+<h2>A .tar.gz file is not a ZIP</h2>
+<p>On Linux you will run into <code>.tar.gz</code> and <code>.tgz</code> files a lot — source code and server backups usually come that way. They look similar, but <code>unzip</code> will not open them. The command for those is <code>tar -xzf file.tar.gz</code>. If you are not sure what kind of archive you have, <code>file archive.zip</code> tells you in one line — handy before you pick the wrong tool.</p>
+<h2>The online option: peek first, extract later</h2>
+<p>Sometimes the terminal is overkill — you just want to see what is inside a ZIP, or pull one file out of a big archive. That is what the <a href="/">online extractor</a> is for: drop the ZIP onto the page and it opens in your browser, showing a folder tree with real file sizes. You can preview a file before downloading, and hidden system files like <code>__MACOSX</code>, <code>.DS_Store</code> and <code>Thumbs.db</code> are filtered out. Nothing is uploaded, and the page keeps working offline once it has loaded. It opens standard ZIP files only — no RAR, no 7z, no password-protected archives — so for those, stay with your system's own tools.</p>
+<p>If you want the other direction — bundling files into a ZIP — see <a href="/how-to-create-a-zip-file/">how to create a ZIP file</a>, and for the general background, our <a href="/what-is-a-zip-file/">plain explanation of ZIP files</a>.</p>
+<section class="faq">
+<h2>Frequently asked questions</h2>
+<details>
+<summary>Do I need to install anything to unzip a file on Linux?</summary>
+<p>Usually not — most desktop Linux systems can unzip files from the file manager with a right-click. The unzip command-line tool is already installed on many systems; on minimal or server installs you may need to add it with your package manager first.</p>
+</details>
+<details>
+<summary>How do I unzip a file to a different folder on Linux?</summary>
+<p>In the terminal, use unzip archive.zip -d /path/to/folder — the -d option chooses the destination. In the file manager, extract the archive where it sits, then move the resulting folder.</p>
+</details>
+<details>
+<summary>Can I see what is inside a ZIP without extracting it on Linux?</summary>
+<p>Yes. In the terminal, unzip -l archive.zip lists the contents without extracting anything. In the file manager, double-clicking the ZIP opens it like a folder so you can look inside first.</p>
+</details>
+<details>
+<summary>Does Linux open RAR or 7z files?</summary>
+<p>Yes, with the right tools — install unrar or p7zip from your distribution's packages and the file manager will handle those formats. The online extractor on this site opens standard ZIP files only.</p>
+</details>
+</section>
+</article>
+</main>
+<div id="site-footer"></div>
+</body>
+</html>
