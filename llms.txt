@@ -1,0 +1,33 @@
+# Unzip File Online
+
+> Unzip files online free — open any ZIP in your browser, browse its folders, preview files and download what you need. Private: nothing is uploaded. Files never leave the device; everything runs 100% client-side with JSZip.
+
+## Tools
+
+- [ZIP Extractor](https://www.unzipfileonline.com/): Extract standard ZIP files in the browser. No upload, no sign-up.
+- [Create ZIP](https://www.unzipfileonline.com/create-zip/): Create a ZIP file from your files, in the browser.
+
+## Guides
+
+- [How to Unzip Files Online](https://www.unzipfileonline.com/how-to-unzip-files-online/)
+- [How to Unzip Files on Windows](https://www.unzipfileonline.com/how-to-unzip-files-on-windows/)
+- [How to Unzip Files on Mac](https://www.unzipfileonline.com/how-to-unzip-files-on-mac/)
+- [How to Open ZIP Files on Android](https://www.unzipfileonline.com/how-to-open-zip-files-on-android/)
+- [How to Open ZIP Files on iPhone](https://www.unzipfileonline.com/how-to-open-zip-files-on-iphone/)
+- [What Is a ZIP File?](https://www.unzipfileonline.com/what-is-a-zip-file/)
+- [How to Create a ZIP File](https://www.unzipfileonline.com/how-to-create-a-zip-file/)
+- [How to Unzip Files on Linux](https://www.unzipfileonline.com/how-to-unzip-files-on-linux/)
+- [How to Unzip Files on Chromebook](https://www.unzipfileonline.com/how-to-unzip-files-on-chromebook/)
+- [All Guides](https://www.unzipfileonline.com/guides/)
+
+## About
+
+- [About](https://www.unzipfileonline.com/about/)
+- [Contact](https://www.unzipfileonline.com/contact/)
+- [Privacy Policy](https://www.unzipfileonline.com/privacy-policy/)
+- [Terms](https://www.unzipfileonline.com/terms/)
+
+## Notes
+
+- Standard ZIP files only. Password-protected ZIPs, RAR, 7z, TAR and GZ are not supported.
+- No file is uploaded to any server; extraction and ZIP creation happen entirely in the browser.
