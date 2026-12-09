@@ -10,9 +10,11 @@ Source of truth stays header.html / footer.html — edit those, then run:
     python3 inline-includes.py
 The script is re-runnable: it replaces the previously inlined header/footer
 blocks with fresh copies, sets the active nav link per page, and applies the
-other one-time page fixes (self-hosted font preload, no Google Fonts link,
-no static jszip script tag — JSZip now loads on demand from app.js /
-create-zip.js). It never touches the redirect stubs (*.html at repo root).
+other one-time page fixes (no Google Fonts link, no font preload — the font
+is embedded in styles.css as a data URI since 2026-12-09, so a preload of
+the separate file would fetch a file nothing uses; no static jszip script
+tag — JSZip now loads on demand from app.js / create-zip.js). It never
+touches the redirect stubs (*.html at repo root).
 """
 import re
 from pathlib import Path
@@ -41,7 +43,7 @@ PAGES = [
 HEADER = (ROOT / "header.html").read_text()
 FOOTER = (ROOT / "footer.html").read_text()
 FONT_PRELOAD = ('<link rel="preload" as="font" type="font/woff2" crossorigin '
-                'href="/fonts/plus-jakarta-sans-latin.woff2">')
+                'href="/fonts/plus-jakarta-sans-latin.woff2">')  # legacy, removed
 
 
 def with_active_nav(header_html, nav):
@@ -79,13 +81,13 @@ def main():
         html = re.sub(r'\s*<script src="/includes\.js" defer></script>\n?', '\n', html, count=1)
         # Drop the static JSZip script tag (loaded on demand now).
         html = re.sub(r'\s*<script src="/jszip\.min\.js"></script>\n?', '\n', html, count=1)
-        # Drop Google Fonts (font is self-hosted now) and preload the local file.
+        # Drop Google Fonts (font is embedded in styles.css now).
         html = re.sub(r'\s*<link rel="preconnect" href="https://fonts\.googleapis\.com">\n?', '\n', html, count=1)
         html = re.sub(r'\s*<link rel="preconnect" href="https://fonts\.gstatic\.com" crossorigin>\n?', '\n', html, count=1)
         html = re.sub(r'\s*<link href="https://fonts\.googleapis\.com/css2[^"]*" rel="stylesheet">\n?', '\n', html, count=1)
-        if FONT_PRELOAD not in html:
-            html = html.replace('<link rel="stylesheet" href="/styles.css">',
-                                FONT_PRELOAD + '\n<link rel="stylesheet" href="/styles.css">', 1)
+        # Drop the old font preload: the font now rides inside styles.css, so
+        # preloading the separate file would fetch a file nothing uses.
+        html = re.sub(r'\s*<link rel="preload" as="font" type="font/woff2"[^>]*>\n?', '\n', html, count=1)
         # ARIA fix: a <section> cannot carry role="button" — use a <div>.
         # Guarded so re-runs never touch the already converted markup.
         if '<section class="dropzone"' in html:
@@ -100,7 +102,7 @@ def main():
         assert '<script src="/jszip.min.js">' not in html, f"{rel}: jszip script tag remains"
         assert html.count('<header class="site-header">') == 1, f"{rel}: header count wrong"
         assert html.count('<footer class="site-footer">') == 1, f"{rel}: footer count wrong"
-        assert FONT_PRELOAD in html, f"{rel}: font preload missing"
+        assert FONT_PRELOAD not in html, f"{rel}: stale font preload remains"
         path.write_text(html)
         print(f"OK {rel}")
 

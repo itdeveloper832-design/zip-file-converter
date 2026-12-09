@@ -1,11 +1,10 @@
 /* UnzipFileOnline service worker — cache-first for same-origin assets,
    network-first for navigations, offline fallback to the tool page. */
-var CACHE_NAME = "unzipfileonline-v3";
+var CACHE_NAME = "unzipfileonline-v4";
 var CORE_FILES = [
   "/",
   "index.html",
   "styles.css",
-  "fonts/plus-jakarta-sans-latin.woff2",
   "app.js",
   "jszip.min.js",
   "install.js",
