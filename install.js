@@ -69,7 +69,9 @@
     init();
   }
 
-  // The header (and its Install App button) is injected by includes.js
-  // after the page loads — re-run init once it lands.
+  // The header used to be injected by includes.js after load; it is now
+  // inlined into every page at build time (see inline-includes.py), so
+  // init() above already finds the button. This listener stays as a
+  // harmless fallback.
   document.addEventListener("header-loaded", init);
 })();

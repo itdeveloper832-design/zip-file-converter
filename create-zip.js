@@ -127,6 +127,28 @@
     setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
   }
 
+  /* JSZip is loaded on demand (first ZIP built), not at page load — it is
+     ~30KB the page never needs until a ZIP is actually created. */
+  var jszipPromise = null;
+  function ensureJSZip() {
+    if (typeof JSZip !== 'undefined') {
+      return Promise.resolve();
+    }
+    if (!jszipPromise) {
+      jszipPromise = new Promise(function (resolve, reject) {
+        var s = document.createElement('script');
+        s.src = '/jszip.min.js';
+        s.onload = function () { resolve(); };
+        s.onerror = function () {
+          jszipPromise = null;
+          reject(new Error('load failed'));
+        };
+        document.head.appendChild(s);
+      });
+    }
+    return jszipPromise;
+  }
+
   function createZip() {
     if (!files.length) return;
     hideError();
@@ -135,6 +157,17 @@
     progressWrap.hidden = false;
     progressBar.value = 0;
     progressLabel.textContent = 'Compressing… 0%';
+    ensureJSZip().then(function () {
+      doCreateZip();
+    }).catch(function () {
+      showError('The ZIP library failed to load. Check your connection and refresh the page.');
+      createBtn.disabled = false;
+      clearBtn.disabled = false;
+      progressWrap.hidden = true;
+    });
+  }
+
+  function doCreateZip() {
     var zip = new JSZip();
     files.forEach(function (entry) {
       zip.file(entry.path, entry.file);

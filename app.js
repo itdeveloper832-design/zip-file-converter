@@ -81,14 +81,34 @@
     dropzone.style.pointerEvents = busy ? 'none' : '';
   }
 
+  /* JSZip is loaded on demand (first file), not at page load — it is ~30KB
+     the page never needs until a ZIP is actually opened. */
+  var jszipPromise = null;
+  function ensureJSZip() {
+    if (typeof JSZip !== 'undefined') {
+      return Promise.resolve();
+    }
+    if (!jszipPromise) {
+      jszipPromise = new Promise(function (resolve, reject) {
+        var s = document.createElement('script');
+        s.src = '/jszip.min.js';
+        s.onload = function () { resolve(); };
+        s.onerror = function () {
+          jszipPromise = null;
+          reject(new Error('load failed'));
+        };
+        document.head.appendChild(s);
+      });
+    }
+    return jszipPromise;
+  }
+
   function loadZip(file) {
     clearError();
-    if (typeof JSZip === 'undefined') {
-      showError('The ZIP library failed to load. Check your connection and refresh the page.');
-      return;
-    }
     setBusy(true);
-    JSZip.loadAsync(file).then(function (zip) {
+    ensureJSZip().then(function () {
+      return JSZip.loadAsync(file);
+    }).then(function (zip) {
       currentZip = zip;
       currentZipDisplayName = file.name;
       currentZipFileName = file.name.replace(/\.[^.]+$/, '');
@@ -129,7 +149,11 @@
       results.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }).catch(function () {
       setBusy(false);
-      showError('That file could not be opened as a ZIP. Make sure it is a valid .zip file (RAR, 7z and password-protected ZIPs are not supported).');
+      if (typeof JSZip === 'undefined') {
+        showError('The ZIP library failed to load. Check your connection and refresh the page.');
+      } else {
+        showError('That file could not be opened as a ZIP. Make sure it is a valid .zip file (RAR, 7z and password-protected ZIPs are not supported).');
+      }
     });
   }
 

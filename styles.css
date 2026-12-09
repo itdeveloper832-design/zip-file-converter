@@ -1,3 +1,14 @@
+/* Self-hosted Plus Jakarta Sans (variable font, latin subset, weights 400-800).
+   Previously loaded from Google Fonts (render-blocking CSS + extra roundtrip);
+   self-hosting + preload removes that from the critical path. */
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/fonts/plus-jakarta-sans-latin.woff2") format("woff2");
+}
+
 :root {
   --green: #059669;
   --green-dark: #047857;
@@ -105,12 +116,12 @@ main { max-width: 1080px; margin: 0 auto; padding: 12px 16px 32px; }
 .drop-note { margin: 14px 0 0; font-size: 13px; color: var(--muted); }
 .link-btn {
   display: inline-block;
-  background: var(--green); color: #fff;
+  background: var(--green-dark); color: #fff;
   border: none; border-radius: 8px; padding: 8px 16px;
   font: inherit; font-weight: 600;
   text-decoration: none; cursor: pointer;
 }
-.link-btn:hover { background: var(--green-dark); color: #fff; }
+.link-btn:hover { background: #065f46; color: #fff; }
 
 .error {
   margin-top: 16px;
@@ -287,7 +298,7 @@ button.small { padding: 4px 10px; font-size: 13px; }
 }
 .feature-grid h3 { margin: 0 0 6px; font-size: 16px; }
 .feature-grid p { margin: 0; font-size: 14px; color: var(--muted); }
-.feature-grid code { background: #f3f4f6; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+.feature-grid code { background: #f3f4f6; color: #374151; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
 
 .about { margin-top: 32px; }
 .about p { color: var(--muted); max-width: 720px; }

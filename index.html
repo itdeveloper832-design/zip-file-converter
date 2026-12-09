@@ -25,15 +25,12 @@
 <meta name="twitter:title" content="ZIP Extractor &ndash; Unzip Files Online Free in Your Browser">
 <meta name="twitter:description" content="Unzip files online free &mdash; open any ZIP in your browser, browse its folders, preview files and download what you need. Private: nothing is uploaded.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23059669'/%3E%3Ctext x='16' y='21' font-size='15' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EZIP%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/plus-jakarta-sans-latin.woff2">
 <link rel="stylesheet" href="/styles.css">
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#059669">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <script src="/install.js" defer></script>
-<script src="/includes.js" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -67,20 +64,40 @@
 </script>
 </head>
 <body>
-<div id="site-header"></div>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <img class="logo" src="/logo.svg" alt="" width="44" height="44">
+      <span class="brand-text">
+        <span class="brand-name">UnzipFileOnline</span>
+        <span class="tagline">Free online ZIP extractor</span>
+      </span>
+    </a>
+    <nav class="topnav" aria-label="Main navigation">
+      <a href="/" data-nav="home" class="active">Extractor</a>
+      <a href="/create-zip/" data-nav="create-zip">Create ZIP</a>
+      <a href="/guides/" data-nav="guides">Guides</a>
+      <a href="/about/" data-nav="about">About</a>
+      <a href="/contact/" data-nav="contact">Contact</a>
+    </nav>
+    <button class="install-btn" id="installBtn" type="button" hidden>Install App</button>
+  </div>
+</header>
+
+
 
 <main>
   <section class="hero" id="tool">
     <h1>Unzip Files Online &mdash; Free ZIP Extractor</h1>
     <p class="hero-sub">This free ZIP extractor online and ZIP file opener lets you open any ZIP file online right in your browser. Browse the folders inside, preview images and text, and download exactly what you need &mdash; no software to install, no sign-up, no upload.</p>
 
-    <section class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose a ZIP file">
+    <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose a ZIP file">
       <div class="drop-icon" aria-hidden="true">&#128230;</div>
       <p class="drop-title">Drop a ZIP file here</p>
       <p class="drop-sub">or <button class="link-btn" id="browseBtn" type="button">browse your files</button></p>
       <p class="drop-note">.zip files only &middot; works fully offline after load &middot; password-protected ZIPs are not supported</p>
       <input type="file" id="fileInput" accept=".zip,application/zip,application/x-zip-compressed" hidden>
-    </section>
+    </div>
 
     <div class="error" id="errorBox" hidden></div>
 
@@ -215,7 +232,54 @@
   </section>
 </main>
 
-<div id="site-footer"></div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="/">
+        <img class="logo" src="/logo.svg" alt="" width="44" height="44">
+        <span class="brand-text">
+          <span class="brand-name">UnzipFileOnline</span>
+          <span class="tagline">Free online ZIP extractor</span>
+        </span>
+      </a>
+      <p>Free online ZIP extractor. Open a ZIP file in your browser, browse what is inside, and download what you need. No upload, no sign-up.</p>
+    </div>
+    <div class="footer-col">
+      <h3>Tool</h3>
+      <ul>
+        <li><a href="/">Extractor</a></li>
+        <li><a href="/create-zip/">Create ZIP</a></li>
+        <li><a href="/guides/">Guides</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3>Guides</h3>
+      <ul>
+        <li><a href="/how-to-unzip-files-online/">Unzip a file online</a></li>
+        <li><a href="/how-to-unzip-files-on-windows/">Extract a ZIP on Windows</a></li>
+        <li><a href="/how-to-unzip-files-on-mac/">Unzip files on Mac</a></li>
+        <li><a href="/how-to-open-zip-files-on-android/">Open a ZIP on Android</a></li>
+        <li><a href="/how-to-open-zip-files-on-iphone/">Open a ZIP on iPhone</a></li>
+        <li><a href="/what-is-a-zip-file/">What is a ZIP file?</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3>Legal</h3>
+      <ul>
+        <li><a href="/privacy-policy/">Privacy Policy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 UnzipFileOnline. All rights reserved.</span>
+    <span>Built with <a href="https://stuk.github.io/jszip/" target="_blank" rel="noopener">JSZip</a> &middot; Your files never leave your device.</span>
+  </div>
+</footer>
+
+
 
 <div class="modal" id="previewModal" hidden>
   <div class="modal-card">
@@ -229,8 +293,6 @@
     </div>
   </div>
 </div>
-
-<script src="/jszip.min.js"></script>
 <script src="/app.js"></script>
 </body>
 </html>
