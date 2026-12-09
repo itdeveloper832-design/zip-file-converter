@@ -54,7 +54,7 @@
         { "@type": "Question", "name": "Can I unzip large files online? Is there a size limit?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, you can unzip large files online here — there is no fixed size limit. The ZIP is read into your browser's memory, so very large archives may take a moment, especially on phones." } },
         { "@type": "Question", "name": "Can I open a ZIP file without downloading software?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. This is a browser-based ZIP extractor — there is nothing to download or install. Open the page, drop your ZIP in, and extract it right in your browser." } },
         { "@type": "Question", "name": "Can I extract ZIP files on mobile?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The tool works in the browser on Android and iPhone, so you can extract ZIP files on mobile without installing an app. Large archives may take a moment on phones." } },
-        { "@type": "Question", "name": "Can I extract a ZIP file to a folder?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Use the Download all to folder button (Chrome/Edge) to extract a ZIP file to a folder online — every file is saved into one real folder on your device, not a ZIP. On other browsers, use Download selected as ZIP instead." } },
+        { "@type": "Question", "name": "Can I extract a ZIP file to a folder?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Click Download all to folder to extract a ZIP file to a folder online — one click downloads a ZIP with all your files inside a single folder, so extracting it gives you the whole archive as one folder. You can also use Download all files to download everything as one ZIP." } },
         { "@type": "Question", "name": "Can I extract multiple ZIP files?", "acceptedAnswer": { "@type": "Answer", "text": "The tool opens one ZIP archive at a time, but there is no limit on how many you can extract — open one ZIP, save what you need, then open another." } }
       ]
     }
@@ -111,7 +111,8 @@
         <div class="summary-actions">
           <input type="search" id="filterInput" placeholder="Filter files&hellip;" aria-label="Filter files">
           <button id="downloadSelectedBtn" type="button" disabled>Download selected as ZIP</button>
-          <button id="downloadAllFolderBtn" type="button" title="Saves every file into a folder you pick — a real folder, not a ZIP. Works in Chrome and Edge.">Download all to folder</button>
+          <button id="downloadAllBtn" type="button">Download all files</button>
+          <button id="downloadAllFolderBtn" type="button" title="Downloads a ZIP with all your files inside one folder — extract it to get the whole archive as a folder.">Download all to folder</button>
           <button id="resetBtn" type="button" class="ghost">Open another ZIP</button>
         </div>
       </div>
@@ -139,9 +140,9 @@
     <ol class="steps">
       <li><strong>Choose a ZIP file</strong> &mdash; drag it onto the box above or browse for it.</li>
       <li><strong>Browse the contents</strong> &mdash; folders open and close, files show their real size, and you can preview images and text.</li>
-      <li><strong>Download what you need</strong> &mdash; one file at a time, a whole folder as a ZIP, or your selection as a new ZIP.</li>
+      <li><strong>Download what you need</strong> &mdash; one file at a time, all files at once, a whole folder as a ZIP, or your selection as a new ZIP.</li>
     </ol>
-    <p class="muted">This browser-based ZIP extractor reads your ZIP entirely in your browser with JSZip &mdash; you extract ZIP files without installing software, and nothing is ever uploaded to any server, so your files stay private. It is a ZIP extractor without upload by design. The tool opens standard ZIP archives only; RAR, 7z, TAR, GZ and password-protected ZIPs are not supported.</p>
+    <p class="muted">This browser-based ZIP extractor reads your ZIP entirely in your browser with JSZip &mdash; open a ZIP file online and extract it without installing software, and nothing is ever uploaded to any server, so your files stay private. It is a ZIP extractor without upload by design. The tool opens standard ZIP archives only; RAR, 7z, TAR, GZ and password-protected ZIPs are not supported.</p>
   </section>
 
   <section class="features" id="features">
@@ -157,7 +158,7 @@
       </article>
       <article>
         <h3>Download a folder as a ZIP</h3>
-        <p>Download one file, a whole folder, or your own selection &mdash; or extract a ZIP file to a folder online with Download all to folder, which saves every file into a real folder on your device (Chrome/Edge), not a ZIP. A folder download comes back as one folder with its files inside, just like a desktop extractor.</p>
+        <p>Download one file, a whole folder, or your own selection &mdash; or use Download all to folder to extract a ZIP file to a folder online: one click downloads a ZIP with all your files inside a single folder, so extracting it gives you the whole archive as one folder, just like a desktop extractor.</p>
       </article>
       <article>
         <h3>No junk files</h3>
@@ -184,7 +185,7 @@
 
   <section class="about">
     <h2>Extract ZIP files online free without installing anything</h2>
-    <p>A ZIP file bundles many files and folders into one archive so it is smaller and easier to share. Normally you need an app to open one &mdash; but this free online unzip tool and ZIP file extractor opens it right in your browser. Drop the ZIP on the box above to extract ZIP online in seconds &mdash; look inside, check file sizes, preview images and documents, and save the files you want. Nothing is sent to a server, so the contents of your ZIP stay on your own computer. It works as a ZIP extractor for Windows, Mac, Linux, Android and iPhone, in any modern browser.</p>
+    <p>A ZIP file bundles many files and folders into one archive so it is smaller and easier to share. Normally you need an app to open one &mdash; but this free online unzip tool and ZIP file extractor opens it right in your browser. Drop the ZIP on the box above to extract ZIP online in seconds &mdash; look inside, check file sizes, preview images and documents, and save the files you want. Nothing is sent to a server, so the contents of your ZIP stay on your own computer. This online ZIP extractor works on Windows, Mac, Linux, Android and iPhone, in any modern browser.</p>
   </section>
 
   <section class="faq" id="faq">
@@ -223,7 +224,7 @@
     </details>
     <details>
       <summary>Can I extract a ZIP file to a folder?</summary>
-      <p>Yes. Use the Download all to folder button (Chrome/Edge) to extract a ZIP file to a folder online &mdash; every file is saved into one real folder on your device, not a ZIP. On other browsers, use Download selected as ZIP instead.</p>
+      <p>Yes. Click Download all to folder to extract a ZIP file to a folder online &mdash; one click downloads a ZIP with all your files inside a single folder, so extracting it gives you the whole archive as one folder. You can also use Download all files to download everything as one ZIP.</p>
     </details>
     <details>
       <summary>Can I extract multiple ZIP files?</summary>
