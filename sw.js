@@ -1,9 +1,10 @@
 /* UnzipFileOnline service worker — cache-first for same-origin assets,
    network-first for navigations, offline fallback to the tool page. */
-var CACHE_NAME = "unzipfileonline-v6";
+var CACHE_NAME = "unzipfileonline-v7";
 var CORE_FILES = [
   "/",
-  "index.html",
+  "/create-zip/",
+  "/guides/",
   "styles.css",
   "app.js",
   "jszip.min.js",
@@ -13,17 +14,19 @@ var CORE_FILES = [
   "icons/icon-512.png",
   "icons/icon-512-maskable.png",
   "icons/apple-touch-icon.png",
-  "about.html",
-  "contact.html",
-  "privacy-policy.html",
-  "terms.html",
-  "guides.html",
-  "how-to-unzip-files-online.html",
-  "how-to-unzip-files-on-windows.html",
-  "how-to-unzip-files-on-mac.html",
-  "how-to-open-zip-files-on-android.html",
-  "how-to-open-zip-files-on-iphone.html",
-  "what-is-a-zip-file.html"
+  "/about/",
+  "/contact/",
+  "/privacy-policy/",
+  "/terms/",
+  "/how-to-unzip-files-online/",
+  "/how-to-unzip-files-on-windows/",
+  "/how-to-unzip-files-on-mac/",
+  "/how-to-open-zip-files-on-android/",
+  "/how-to-open-zip-files-on-iphone/",
+  "/how-to-unzip-files-on-linux/",
+  "/how-to-unzip-files-on-chromebook/",
+  "/how-to-create-a-zip-file/",
+  "/what-is-a-zip-file/"
 ];
 
 self.addEventListener("install", function (event) {
