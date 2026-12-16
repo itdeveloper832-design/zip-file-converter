@@ -1,0 +1,74 @@
+{
+  "redirects": [
+    {
+      "source": "/about.html",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/contact.html",
+      "destination": "/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/guides.html",
+      "destination": "/guides/",
+      "permanent": true
+    },
+    {
+      "source": "/how-to-create-a-zip-file.html",
+      "destination": "/how-to-create-a-zip-file/",
+      "permanent": true
+    },
+    {
+      "source": "/how-to-open-zip-files-on-android.html",
+      "destination": "/how-to-open-zip-files-on-android/",
+      "permanent": true
+    },
+    {
+      "source": "/how-to-open-zip-files-on-iphone.html",
+      "destination": "/how-to-open-zip-files-on-iphone/",
+      "permanent": true
+    },
+    {
+      "source": "/how-to-unzip-files-on-chromebook.html",
+      "destination": "/how-to-unzip-files-on-chromebook/",
+      "permanent": true
+    },
+    {
+      "source": "/how-to-unzip-files-on-linux.html",
+      "destination": "/how-to-unzip-files-on-linux/",
+      "permanent": true
+    },
+    {
+      "source": "/how-to-unzip-files-on-mac.html",
+      "destination": "/how-to-unzip-files-on-mac/",
+      "permanent": true
+    },
+    {
+      "source": "/how-to-unzip-files-on-windows.html",
+      "destination": "/how-to-unzip-files-on-windows/",
+      "permanent": true
+    },
+    {
+      "source": "/how-to-unzip-files-online.html",
+      "destination": "/how-to-unzip-files-online/",
+      "permanent": true
+    },
+    {
+      "source": "/privacy-policy.html",
+      "destination": "/privacy-policy/",
+      "permanent": true
+    },
+    {
+      "source": "/terms.html",
+      "destination": "/terms/",
+      "permanent": true
+    },
+    {
+      "source": "/what-is-a-zip-file.html",
+      "destination": "/what-is-a-zip-file/",
+      "permanent": true
+    }
+  ]
+}
